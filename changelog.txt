@@ -1,0 +1,26 @@
+Changelog:
+==========
+
+2026-11-28
+----------
+
+Security:
+- Merged November 2026 Security Patch (2026-11-01)
+
+Device / SM7325 Common:
+- Initial support for Samsung SM7325 family (a52sxq, a73xq, m52xq)
+- Added toggleable Front Camera Protection Ring in Settings and QS
+- Implemented Bypass Charging in Settings and Quick Settings
+- Added SM7325 per-app performance/thermal profiles via PowerHAL with redesigned UI
+- Added native torch strength support via fixed camera_module_t layout
+- Switched to Sony Dolby with Lunaris Dolby UI
+- Enabled VoLTE, VoNR, VoWiFi, ViLTE, and restored IWLAN in assisted mode
+- Enabled USAP pool, parallel image loading, and tuned LMKD for better app keeping
+- Tuned SurfaceFlinger (uclamp.min, touch timer, big cluster, 120Hz frame rate threshold, automatic unsignaled buffer latching, disabled HWC prediction and GL backpressure)
+- Tuned read-ahead, UFS I/O scheduler, ZRAM, and aligned PowerHAL GPU frequencies with SM7325 OPP table
+- Fixed PrimaryDevice::setMode audio busy-wait, AiAi background translation loop, and resolved sepolicy denials
+
+System & Launcher3:
+- Fixed Launcher3 animation stutter (avoided forced adapter rebind when search is inactive and eliminated legacy offscreen hardware layers / FBO thrashing)
+- Fixed SystemUI status bar firewall icon index shift and SharedConnectivityManager Chimera crash
+- Enabled live toggle observer for ScreenDecorations camera protection ring
