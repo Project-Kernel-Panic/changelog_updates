@@ -1,6 +1,26 @@
 Changelog:
 ==========
 
+2026-11-30
+----------
+
+Build:
+- Lunaris-AOSP 3.13 User (release-keys) update for Samsung SM7325 family (a52sxq, m52xq, a73xq)
+
+Launcher3:
+- Retained strong references to active RemoteAnimationFactory runners until completion/error cleanup so GC cannot drop ColorOS (COS) app-open animations mid-launch
+- Added consistent entry, view-parent, and animator guards across both COS and non-COS AppLaunchAnimationRunner paths
+- Dropped View.LAYER_TYPE_HARDWARE offscreen FBO allocations from getLauncherContentAnimator and NothingWorkspaceAnimation.ViewMotion and removed unused blur SurfaceControl overhead
+- Throttled corner-radius updates to >= 4px delta, gated FloatingIconView hiding and surface setShow(), guarded split-swipe early home flight, and tuned NothingAppAnimation / CosAppAnimation timings
+
+Device / SM7325 Common & A52s (a52sxq):
+- Scoped CameraProtectionSystemUIOverlay (r=44px front camera ring) exclusively to a52sxq
+- Disabled CameraRingActivity and CameraRingTileService by default in sm7325-common and synced availability on boot so m52xq and a73xq stay clean
+- Removed unused CHANGE_OVERLAY_PACKAGES permission and outdated UI strings in SamsungParts
+
+Kernel (JiroZen-Fury 5.4.302 EROFS GKI):
+- Rebuilt 20261130 EROFS GKI kernel packages with BakaSU v4.2.0-rc3 and SuSFS inline hooks
+
 2026-11-28
 ----------
 
